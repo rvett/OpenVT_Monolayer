@@ -15,7 +15,7 @@ See [LICENSE](LICENSE).
 
 ## Installation & system requirements
 
-Both programs require a C++ compiler compatible with the C++11 standard and the OpenMP 3.1 specification on a Unix-like system. No further dependencies apply. Consult the respective publications for instructions on compilation, usage, and postprocessing/visualization.
+Both programs require a C++ compiler compatible with the C++11 standard and the OpenMP 3.1 specification (such as GCC 4.8.1 or newer) on a Unix-like system. No further dependencies apply. Consult the respective publications for instructions on compilation, usage, and postprocessing/visualization.
 
 Perl and shell scripts to reproduce the simulations are provided for each framework in their respective subfolders. While TinyDEM batch simulations are fast enough to run on a local multicore machine, PolyHoop batch simulations are computationally more demanding and are therefore launched on a cluster computer managed by [Slurm](https://slurm.schedmd.com).
 
@@ -35,7 +35,7 @@ The source code was modified from the original version essentially in the follow
 * The reference cell area of daughter cells was set to exactly half their mother's.
 * The distribution of the area at which cells divide was changed from lognormal to normal.
 * Free-surface-based growth inhibition was added.
-* Each cell's reference area $A^*_i$ was extended by an additive term $(\Gamma/k_\text{a})\sqrt{\pi/A^*_i}$ to eliminate compression from membrane tension (which would alter compression-based growth inhibition). $\Gamma$ is the cell boundary tension (called $\gamma$ in the original paper).
+* Each cell's reference area $A^\ast_i$ was extended by an additive term $(\Gamma/k_\text{a})\sqrt{\pi/A^\ast_i}$ to eliminate compression from membrane tension (which would alter compression-based growth inhibition). $\Gamma$ is the cell boundary tension (called $\gamma$ in the original paper).
 * Command-line arguments were added to override simulation parameters.
 * Output was extended to include the cell centroids, the relative compressed area $a_i$, and the free surface fraction $f_i$.
 * For the 1D relaxation scenario, a bit of machinery was added to print the tissue width, control initial compression and equilibration, release, confinement to a horizontal channel, termination etc.
