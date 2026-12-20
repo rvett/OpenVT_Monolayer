@@ -2,12 +2,12 @@
 
 Source code for [PolyHoop](https://github.com/rvett/PolyHoop) & [TinyDEM](https://github.com/rvett/TinyDEM) for the monolayer growth reference model of [OpenVT](https://openvt.org)
 
-<kbd><img src="PolyHoop/image.jpg" alt="PolyHoop" height="200"></kbd> <kbd><img src="TinyDEM/image.jpg" alt="TinyDEM" border="1" height="200"></kbd>
+<kbd><img src="PolyHoop/image.jpg" alt="PolyHoop" height="200"></kbd> <kbd><img src="TinyDEM/image.jpg" alt="TinyDEM" height="200"></kbd>
 
 ## Contents
 
-* [**PolyHoop**](#PolyHoop)
-* [**TinyDEM**](#TinyDEM)
+* [**PolyHoop**](#polyhoop)
+* [**TinyDEM**](#tinydem)
 
 ## Software license
 
@@ -19,7 +19,7 @@ Both programs require a C++ compiler compatible with the C++11 standard and the 
 
 Perl and shell scripts to reproduce the simulations are provided for each framework in their respective subfolders. While TinyDEM batch simulations are fast enough to run on a local multicore machine, PolyHoop batch simulations are computationally more demanding and are therefore launched on a cluster computer managed by [Slurm](https://slurm.schedmd.com).
 
-Parameter optimization in the 1D relaxation scenario was performed using [MATLAB](https://mathworks.com/products/matlab.html) 2025b. Corresponding `*.m` files are provided in the respective subfolders.
+Parameter optimization in the 1D relaxation scenario was performed using [MATLAB](https://mathworks.com/products/matlab.html) R2025b. Corresponding `*.m` files are provided in the respective subfolders.
 
 ## PolyHoop
 
@@ -52,7 +52,7 @@ Roman Vetter
 The source code was modified from the original version essentially in the following ways:
 * Cell radius growth to a maximum value of $R_\text{div} = \sqrt{A_\text{max}/\pi}$ with normally distributed $A_\text{max}$ was added.
 * The two modes of growth inhibition were added.
-* Cell division was implemented: As $R_i\geq R_{\text{div},i}$, cells are divided with a random axis perpendicular to $z$, which restricts the monolayer simulation to the $xy$ plane. The radius of the two daughters is set to the mother's radius divided by $\sqrt{2}$ to preserve the area, and they are placed such that they just touch each other but possibly overlap with other nearby cells.
+* Cell division was implemented: Once $R_i\geq R_{\text{div},i}$, cells are divided with a random axis perpendicular to $z$, which restricts the monolayer simulation to the $xy$ plane. The radius of the two daughters is set to the mother's radius divided by $\sqrt{2}$ to preserve the area, and they are placed such that they just touch each other but possibly overlap with other nearby cells.
 * Command-line arguments were added to override simulation parameters.
 * Output was extended to also print $R_{\text{div},i}$, $a_i$, $f_i$, and the number of neighbors for each cell.
 * For the 1D relaxation scenario, a bit of machinery was added to print the tissue width etc.
